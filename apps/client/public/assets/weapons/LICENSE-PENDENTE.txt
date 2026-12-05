@@ -1,0 +1,2 @@
+Sprites provisórios copiados de firearmsexample/ (pacote gratuito da internet).
+Origem e licença ainda não confirmadas. NÃO usar em build comercial antes de verificar.

@@ -1,0 +1,15 @@
+{
+  "name": "@survidle/sim",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Deterministic combat simulation shared by client (live render) and server (validation).",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "node --test \"test/**/*.test.ts\"",
+    "demo": "node scripts/demo.ts",
+    "bench": "node scripts/bench.ts"
+  }
+}

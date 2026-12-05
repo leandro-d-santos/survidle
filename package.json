@@ -1,0 +1,27 @@
+{
+  "name": "survidle",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "npm run dev -w @survidle/client",
+    "build": "npm run build -w @survidle/client",
+    "preview": "npm run preview -w @survidle/client",
+    "test": "npm run test -w @survidle/sim",
+    "typecheck": "tsc -p packages/sim && tsc -p packages/sim/tsconfig.node.json && npm run check -w @survidle/client",
+    "sim:progress": "node apps/client/scripts/progression.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0"
+  },
+  "overrides": {
+    "rollup": "4.69.3"
+  }
+}

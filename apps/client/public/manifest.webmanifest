@@ -1,0 +1,11 @@
+{
+  "name": "Survidle",
+  "short_name": "Survidle",
+  "description": "Idle RPG de apocalipse zumbi.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#14130f",
+  "theme_color": "#14130f",
+  "lang": "pt-BR"
+}

@@ -1,0 +1,190 @@
+{
+ "frames": {
+  "drum_fire_0": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 22,
+    "h": 46
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 22,
+    "h": 46
+   },
+   "sourceSize": {
+    "w": 22,
+    "h": 46
+   },
+   "duration": 100
+  },
+  "drum_fire_1": {
+   "frame": {
+    "x": 22,
+    "y": 0,
+    "w": 22,
+    "h": 46
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 22,
+    "h": 46
+   },
+   "sourceSize": {
+    "w": 22,
+    "h": 46
+   },
+   "duration": 100
+  },
+  "drum_fire_2": {
+   "frame": {
+    "x": 44,
+    "y": 0,
+    "w": 22,
+    "h": 46
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 22,
+    "h": 46
+   },
+   "sourceSize": {
+    "w": 22,
+    "h": 46
+   },
+   "duration": 100
+  },
+  "drum_fire_3": {
+   "frame": {
+    "x": 66,
+    "y": 0,
+    "w": 22,
+    "h": 46
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 22,
+    "h": 46
+   },
+   "sourceSize": {
+    "w": 22,
+    "h": 46
+   },
+   "duration": 100
+  },
+  "drum_fire_4": {
+   "frame": {
+    "x": 88,
+    "y": 0,
+    "w": 22,
+    "h": 46
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 22,
+    "h": 46
+   },
+   "sourceSize": {
+    "w": 22,
+    "h": 46
+   },
+   "duration": 100
+  },
+  "drum_fire_5": {
+   "frame": {
+    "x": 110,
+    "y": 0,
+    "w": 22,
+    "h": 46
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 22,
+    "h": 46
+   },
+   "sourceSize": {
+    "w": 22,
+    "h": 46
+   },
+   "duration": 100
+  },
+  "drum_fire_6": {
+   "frame": {
+    "x": 132,
+    "y": 0,
+    "w": 22,
+    "h": 46
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 22,
+    "h": 46
+   },
+   "sourceSize": {
+    "w": 22,
+    "h": 46
+   },
+   "duration": 100
+  },
+  "drum_fire_7": {
+   "frame": {
+    "x": 154,
+    "y": 0,
+    "w": 22,
+    "h": 46
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 22,
+    "h": 46
+   },
+   "sourceSize": {
+    "w": 22,
+    "h": 46
+   },
+   "duration": 100
+  }
+ },
+ "meta": {
+  "app": "pxl",
+  "image": "drum_fire.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 176,
+   "h": 46
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "drum_fire",
+    "from": 0,
+    "to": 7,
+    "direction": "forward"
+   }
+  ]
+ }
+}
