@@ -585,7 +585,8 @@ export function bestSquad(data: SaveData): string[] {
 function chestsDropped(data: SaveData, stage: number, now: number, rand: () => number): Chest[] {
   // Night halves the minimum time between chests (doc 13, section 7)
   const gapMs = (c: Chest) => (CHEST_DEFS[c].minGapS * 1000) / (stagePos(stage).night ? 2 : 1);
-  const ready = (c: Chest) => now - (data.chestAt[c] ?? 0) >= gapMs(c);
+  // a chest time in the future (clock moved back, or the test speed was on before a reload) counts as "now"
+  const ready = (c: Chest) => now - Math.min(data.chestAt[c] ?? 0, now) >= gapMs(c);
   const out: Chest[] = [];
   // common zombies always die in a won stage; the mini boss closes stages 1-9 of each map
   if (ready('backpack')) out.push('backpack');

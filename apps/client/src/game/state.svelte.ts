@@ -62,6 +62,8 @@ function unequip(kit: Kit, itemUid: string): void {
 }
 import { BattleRunner } from './runner.ts';
 import type { Hud } from './runner.ts';
+import { gameDateNow, getSpeed, setSpeed } from './clock.ts';
+import type { Speed } from './clock.ts';
 
 export type ViewMode = 'anim' | 'numbers';
 export type Tab = 'battle' | 'squad' | 'inventory' | 'settings';
@@ -87,6 +89,8 @@ export class GameState {
   /** chest opening in progress: what comes out, one at a time */
   reveals: Reveal[] = $state([]);
   revealAt = $state(0);
+  /** test speed (prototype only, not saved): see clock.ts */
+  speed: Speed = $state(getSpeed());
   /** set when the squad switched on its own to the loadout linked to the map bonus */
   switched: string | null = $state(null);
 
@@ -135,6 +139,12 @@ export class GameState {
   save(): void {
     this.data.lastSeen = Date.now();
     writeSave($state.snapshot(this.data) as SaveData);
+  }
+
+  /** Test only: runs the game clock faster (fights, intermissions, chest timers). */
+  setSpeed(next: Speed): void {
+    setSpeed(next);
+    this.speed = next;
   }
 
   // ----------------------------------------------------------- view modes
@@ -436,7 +446,7 @@ export class GameState {
   }
 
   private onEnd(result: BattleResult): void {
-    this.lastReward = applyResult(this.data, result, Math.random);
+    this.lastReward = applyResult(this.data, result, Math.random, gameDateNow());
     if (this.lastReward.radios.length) this.arrivals = [...this.arrivals, ...this.lastReward.radios];
   }
 

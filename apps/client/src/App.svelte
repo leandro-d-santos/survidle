@@ -38,6 +38,9 @@
     <div class="stat mono" title="Ouro">💰 {game.data.gold.toLocaleString('pt-BR')}</div>
     <div class="stat mono" title="Poder do esquadrão">⚡ {game.power.toLocaleString('pt-BR')}</div>
     <div class="stat mono" title="Fronteira (fase global {game.data.frontier})">🚩 {stageLabel(game.data.frontier)}</div>
+    {#if game.speed > 1}
+      <button class="stat mono speed" title="Velocidade de teste (Ajustes → Teste)" onclick={() => (game.tab = 'settings')}>⏩ {game.speed}×</button>
+    {/if}
   </header>
 
   <BattleView />
@@ -163,6 +166,11 @@
   }
   .stat {
     font-size: 13px;
+  }
+  .speed {
+    padding: 2px 6px;
+    color: var(--warn);
+    border-color: var(--warn);
   }
   main {
     padding: 10px;

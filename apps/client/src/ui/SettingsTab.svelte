@@ -1,6 +1,7 @@
 <script lang="ts">
   import { CHEST_DEFS, CHESTS } from '@survidle/sim';
   import { game } from '../game/state.svelte.ts';
+  import { SPEEDS } from '../game/clock.ts';
 
   let confirmReset = $state(false);
 </script>
@@ -33,6 +34,15 @@
 
 <section class="card">
   <h2>🔧 Teste (só no protótipo)</h2>
+  <p class="small muted">
+    Velocidade do tempo: acelera as lutas, o intervalo entre elas e o tempo mínimo entre baús. Não salva: ao recarregar a
+    página, volta para 1×. O ganho offline e os limites diários seguem o relógio real.
+  </p>
+  <div class="row">
+    {#each SPEEDS as s (s)}
+      <button class:on={game.speed === s} aria-pressed={game.speed === s} onclick={() => game.setSpeed(s)}>⏩ {s}×</button>
+    {/each}
+  </div>
   <p class="small muted">Abre um rádio na hora, com a tabela de raridade do baú escolhido. Serve para testar cópias sem farmar; some na versão real.</p>
   <div class="row">
     {#each CHESTS as c (c)}
@@ -89,6 +99,10 @@
     display: flex;
     gap: 6px;
     flex-wrap: wrap;
+  }
+  .on {
+    border-color: var(--accent);
+    font-weight: bold;
   }
   .danger {
     background: #4a1a14;

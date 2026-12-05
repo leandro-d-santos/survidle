@@ -5,11 +5,14 @@
  *   while the canvas is hidden (numbers mode, bar mode, background tab).
  * - Browsers throttle timers in background tabs; each pump catches up on every
  *   tick that should have happened (the sim is cheap: ~0.5 ms per whole fight).
+ * - Time comes from the game clock (`clock.ts`), which the test speed can run
+ *   ahead of the real one.
  * - Gaps over 10 minutes (laptop asleep, app suspended) are not simulated:
  *   the runner starts a fresh battle and reports the gap for offline rewards.
  */
 import { Battle, CONTENT, EV, NOISE_THRESHOLD, TICK_MS, TPS } from '@survidle/sim';
 import type { BattleEvent, BattleInput, BattleResult, Phase, WaveMold } from '@survidle/sim';
+import { gamePerfNow, getSpeed } from './clock.ts';
 import { MOLD_NAMES, ROLE_NAMES } from './labels.ts';
 
 const INTERMISSION_MS = 1500;
@@ -75,7 +78,7 @@ export class BattleRunner {
 
   start(): void {
     if (this.timer !== undefined) return;
-    this.begin(performance.now());
+    this.begin(gamePerfNow());
     this.timer = setInterval(() => this.pump(), TICK_MS);
   }
 
@@ -86,11 +89,11 @@ export class BattleRunner {
 
   /** Abandon the current fight (no reward) and start a new one now. */
   restart(): void {
-    this.begin(performance.now());
+    this.begin(gamePerfNow());
   }
 
   pump(): void {
-    const now = performance.now();
+    const now = gamePerfNow();
     let budget = MAX_TICKS_PER_PUMP;
 
     while (budget > 0 && this.battle) {
@@ -122,7 +125,8 @@ export class BattleRunner {
 
       const events = b.drainEvents();
       this.track(events, b);
-      this.hooks.onEvents?.(events, b, n <= 3);
+      // at test speeds each pump runs several ticks and is still "live" for the renderer
+      this.hooks.onEvents?.(events, b, n <= 3 * getSpeed());
 
       if (b.done) {
         this.endAt = this.base + b.tick * TICK_MS;
