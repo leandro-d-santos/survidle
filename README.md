@@ -1,6 +1,6 @@
 # Survidle (nome provisório)
 
-Idle RPG de apocalipse zumbi para navegador e celular (retrato). Design: `../survidle-design.md`.
+Idle RPG de apocalipse zumbi para navegador e celular (retrato). Design: `../survidle-design.md`. Docs de passagem (design, arte, decisões, estado atual): `handoff/`.
 
 ## Estrutura
 
@@ -9,6 +9,7 @@ packages/
   sim/      motor de combate determinístico (TS puro, zero dependências)
 apps/
   client/   jogo (Vite + Svelte 5 + PixiJS 8), layout retrato, PWA
+handoff/    docs de design e direção de arte (01–13, decisões, estado atual)
 ```
 
 ## Requisitos
