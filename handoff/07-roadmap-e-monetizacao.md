@@ -20,6 +20,7 @@
 | Guild | **Colônia** | Muro compartilhado, expedições, horda semanal |
 | PvP | **Saque assíncrono** | Atacar o abrigo (defesa salva) de outro jogador |
 | — | **Abrigo** | Horta, oficina, enfermaria, rádio: rende parado e prende o jogador |
+| Forja → Combinar | **Oficina** | 4 itens da mesma raridade → 1 novo, com chance de subir (25% → 2%). Proposta em `11`, seção 17 |
 
 ## Monetização
 

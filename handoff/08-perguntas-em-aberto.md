@@ -34,6 +34,7 @@ O que precisamos que você **decida ou proponha**. Não precisa responder tudo d
 19. **Abrigo** — quais construções e o que cada uma rende?
 20. **Barulho** está claro para o jogador? Como mostrar (medidor, zumbis "ouvindo" com ícone)?
 21. Ritmo: a "parede" na fase 7–8 depois de ~1 h está boa? (ver tabela em `03`)
+21a. **Oficina (combinar itens)**: entra? Com aba própria ou só no Abrigo? Nível e tipo do item novo, custo em ouro e personagens também? (proposta e lista completa em `11`, seção 17)
 
 ## Interface
 

@@ -219,6 +219,7 @@ Peças dos **6 encaixes de equipamento** (capacete, colete, calça, bota, mochil
 | **Vender para a loja** | Ouro (pela raridade e pelo nível) | VIP |
 | **Vender no mercado** | Preço definido pelo jogador, em ouro (decisão E3) | — |
 | **Desmontar** | Peças (recurso para a oficina do Abrigo, futuro) | VIP |
+| **Combinar** (futuro) | 4 da mesma raridade viram 1 item novo, com chance de subir de raridade (seção 17) | VIP |
 | **Bloquear** | Não vende, não desmonta, não sai no "equipar melhores" de outro | — |
 | **Fixar** | Os botões automáticos não tiram do personagem | Fixar todos (grátis) |
 
@@ -272,3 +273,56 @@ Ficou para depois: escudo no secundário (seção 7) e modificações de escudo 
 - **Modificações de corpo a corpo** (seção 8): encaixe "Modificação" embaixo da arma corpo a corpo, 7 peças (pregos, arame farpado, pano com gasolina, lâmina serrilhada, fita reforçada, taser, marreta). Efeitos: sangramento, lentidão, queimadura, atordoar e empurrar. Caem a partir da fase 3–9.
 - **Linha única do Protótipo** (raridade 7, fixa por base): fuzil "Mira térmica" (mira primeiro no que explode; +10% de crítico à noite); sniper "Experimental" (o tiro atravessa e acerta o zumbi de trás); colete de placa "Cerâmica" (o primeiro golpe de cada zumbi não causa dano); bota militar "Sola de kevlar" (ignora poças e gás no chão). Bases sem linha única recebem só as linhas normais.
 - **Equipar melhores / Remover todos / Fixar** (doc 10, seção 3).
+
+## 17. Futuro: Oficina (combinar itens)
+
+Proposta de 05/12, ainda **não decidida** e **fora do beta**. Referência: aba **Forja → Combinar** do Valor Idle (`referencia/analise-valor-idle.md`, seção 7). No Survidle o nome seria **Oficina** (ou "Bancada"): sobrevivente não forja, ele junta peças e faz gambiarra.
+
+**Como funciona:**
+
+- O jogador escolhe **4 itens da mesma raridade**. Os 4 são consumidos e viram **1 item novo**, do tipo de um dos 4.
+- Com a **chance da tabela**, o item novo sai **uma raridade acima**. Se falhar, sai **1 item da mesma raridade** (os 4 viram 1).
+- Não entram itens **equipados, travados ou fixados**.
+- Isso não quebra a regra "raridade nunca muda" (seção 2): nenhum item sobe de raridade, porque a Oficina **cria um exemplar novo**.
+
+| De | Para | Chance | Se falhar |
+|---|---|---|---|
+| Sucata | Improvisado | 25% | volta 1 Sucata |
+| Improvisado | Comercial | 15% | volta 1 Improvisado |
+| Comercial | Policial | 10% | volta 1 Comercial |
+| Policial | Militar | 6% | volta 1 Policial |
+| Militar | Forças Especiais | 4% | volta 1 Militar |
+| Forças Especiais | Protótipo | 2% | volta 1 Forças Especiais |
+
+As chances são as do Valor Idle e servem de ponto de partida. Precisam passar pela simulação de progressão, porque a Oficina acelera a raridade e mexe na "parede" das fases 7–10.
+
+**Tela** (como na referência):
+
+- Chips de raridade com a chance ("Sucata · 25% → Improvisado"). Tocar num chip filtra a mochila por essa raridade.
+- 4 encaixes para os itens. Abaixo, a prévia: "**25% Improvisado** · 75%: volta 1 Sucata".
+- Botões: **Escolher os 4 mais fracos** (menor nível; respeita travar e fixar), **Combinar** e **Combinar todos (N×)**, que é **VIP**. O VIP já prevê "abrir/combinar em lote" no doc `07`.
+- Resultado em janela própria:
+  - **Sucesso:** raios na cor da raridade nova, "**Subiu de raridade!** Sucata → Improvisado", nome e etiqueta do item.
+  - **Falha:** fundo vermelho, "**Falhou!** Os 4 viraram 1 item Sucata. Tente de novo!".
+  - Nas duas, o item mostra os valores e as linhas.
+
+**O que fica de fora do Valor Idle:**
+
+- **Refino** (+1 a +6) e **Extrair**: o "sem +1 a +10" foi decidido em 04/12 (seção 14). Melhorar o item continua sendo trabalho da modificação.
+
+**Encaixe no resto:**
+
+- Dá destino aos itens que sobram, ao lado de vender e desmontar (seção 12).
+- A aba Oficina pode existir antes do Abrigo, só com Combinar. Quando o Abrigo chegar, ela ganha **Desmontar** e **Fabricar modificações** (fila automática, seção 8).
+- **Servidor:** no protótipo o sorteio é local, como o baú. Com contas (Protótipo+), a combinação é sorteada no servidor (semente, decisão T2) e lançada no histórico do item, o que importa para o Mercado.
+- **Monetização:** a chance **nunca** pode ser comprada com diamante (nada de "+10% de chance" pago), pelo mesmo motivo da decisão E1. O VIP só tira o trabalho (combinar em lote).
+
+**Em aberto:**
+
+1. Aba própria "Oficina" já no Protótipo+, ou só junto do Abrigo (V1)?
+2. **Nível do item novo**: o maior dos 4, a média, ou o nível da fase atual menos 0 a 3 (como o baú)?
+3. **Tipo do item novo**: sorteado entre os 4 (como no Valor Idle), ou o jogador escolhe um dos 4 como "base"?
+4. **Peça de conjunto**: o item novo continua do mesmo conjunto? E se os 4 forem de conjuntos diferentes?
+5. **Custo em ouro** por combinação, para gastar ouro? E um limite diário?
+6. **Personagens também?** No Valor Idle, combinar heróis funciona igual. Aqui, competiria com aposentar e passar o bastão (doc `10`).
+7. Chances finais, depois da simulação.

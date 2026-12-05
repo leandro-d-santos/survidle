@@ -37,7 +37,7 @@ O "cérebro" da luta. Calcula tudo: tiros, dano, recarga, habilidades, zumbis an
 | Estatísticas, salvar, apagar progresso | ✅ |
 | Save | ⚠️ só no navegador (localStorage) |
 | Servidor, contas, login | ❌ ainda não |
-| Abrigo, incursões, torre, passe, loja, PvP, Colônia, mercado | ❌ fases futuras |
+| Abrigo, Oficina (combinar itens, `11` §17), incursões, torre, passe, loja, PvP, Colônia, mercado | ❌ fases futuras |
 | Arte final, sons, música | ❌ **frente da direção de arte** |
 
 ### Como a arte está hoje (provisória)
