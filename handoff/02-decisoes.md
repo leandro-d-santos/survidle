@@ -52,6 +52,7 @@ Legenda: ✅ fechada · 🟡 provisória (pode mudar) · ❓ aberta
 | M24 | **O jogo não pode ser fácil**: a parede segura o jogador e valoriza o drop raro (por isso as chances dos baús são baixas). Balancear por "fica preso o bastante para querer o próximo baú", nunca tirando progresso | ✅ 04/12 |
 | M20 | Transferência de XP ("Passar o bastão"), baús com abrir 1/10 e "abrir todos" só no VIP (`10`) | 🟡 teto do diamante em aberto · abrir 1/10 implementado 05/12 |
 | M25 | Venda em lote ("vender Sucata livres") **grátis no protótipo**, marcada "VIP no lançamento"; decidir antes de lançar (`10`, `11`) | 🟡 05/12 |
+| M26 | "Abrir todos" os baús de um tipo (só resumo, sem animação) **grátis no protótipo** para o QA testar, marcado como "🔧 Todos" (VIP no lançamento); decidir junto com M20 e M25 antes de lançar (`10`) | 🟡 05/12 |
 | M10 | Raridades de itens, calibres, novas armas (metralhadora leve, cano duplo) | ❓ ver `08` |
 
 ## Visualização da luta

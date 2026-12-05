@@ -130,7 +130,8 @@ Regra: o VIP **economiza tempo, nunca dá poder**. A sorte de cada baú é igual
 
 ### ✅ Implementado no protótipo (05/12/2026)
 
-- **Bolsa de baús**: baú ganho na luta vai para a bolsa (não abre sozinho). Aba Mochila, cartão **Baús**: quantidade por tipo, chances, **Abrir 1** e **Abrir 10**, cada baú com animação de ~1,2 s (tremor; brilho para roxo ou acima e para rádio). O botão **"Todos" (VIP)** aparece desligado.
+- **Bolsa de baús**: baú ganho na luta vai para a bolsa (não abre sozinho). Aba Mochila, cartão **Baús**: quantidade por tipo, chances, **Abrir 1** e **Abrir 10**. A abertura segue sozinha: cada baú treme ~1,2 s e mostra o item por 0,9 s (1,8 s para roxo ou acima e para rádio). O X fecha a janela e a abertura continua por trás ("🎁 Abrindo n/N" reabre). **Pular** vai ao fim; 2+ baús terminam num resumo por raridade.
+- **"🔧 Todos"**: abre todos os baús do tipo, direto no resumo. Grátis no protótipo para teste, VIP no lançamento (decisão M26, provisória).
 - **Grátis** (seção 3): Montar melhor esquadrão (agora conta o bônus do mapa), **Equipar melhores itens no esquadrão**, e por personagem **Equipar melhores**, **Remover todos** e **Fixar** (o automático não troca a peça fixada). Comparar, Simular nível e relatório por sobrevivente ficaram para depois.
 - **Venda em lote**: "vender Sucata livres" segue grátis no protótipo, com o aviso "(VIP no lançamento)" (decisão M25, provisória).
 - **Baú repetido**: fase já vencida só dá baú se o Poder do esquadrão for até 1,5 × o recomendado (evita farmar fase fácil). Na Noite os tempos mínimos entre baús caem pela metade.
