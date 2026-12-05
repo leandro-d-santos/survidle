@@ -92,7 +92,7 @@
 
 <section class="card chests">
   <h3>Baús</h3>
-  <p class="muted small">Só caem jogando. Cada abertura tem animação; "Abrir 10" é abrir um dez vezes.</p>
+  <p class="muted small">Só caem jogando. Cada abertura tem animação e segue sozinha; "Abrir 10" é abrir um dez vezes. Dá para fechar a janela: a abertura continua.</p>
   {#each CHESTS as c (c)}
     {@const n = bagCount(game.data, c)}
     <div class="chest">
@@ -103,7 +103,7 @@
       <div class="cbtns">
         <button disabled={n < 1} onclick={() => game.openChests(c, 1)}>Abrir</button>
         <button disabled={n < 2} onclick={() => game.openChests(c, 10)}>Abrir {n < 2 ? 10 : Math.min(10, n)}</button>
-        <button disabled title="VIP (futuro): abre todos de uma vez, só a tela de resumo">VIP · Todos</button>
+        <button disabled={n < 1} title="Abre todos de uma vez, só a tela de resumo. Liberado no protótipo para teste; VIP no lançamento" onclick={() => game.openChests(c, n, true)}>🔧 Todos</button>
       </div>
       {#if odds === c}
         <div class="odds small mono">

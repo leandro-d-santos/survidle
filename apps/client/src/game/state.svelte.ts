@@ -44,6 +44,20 @@ export interface Reveal {
   radio?: NewCopy;
 }
 
+/** Chest opening pace (doc 10): each box shakes, then shows what came out for a moment. */
+const REVEAL_SHAKE_MS = 1200;
+const REVEAL_HOLD_MS = 900;
+/** Policial or better, and survivors from the radio, stay on screen longer */
+const REVEAL_HOLD_RARE_MS = 1800;
+
+export function revealTier(rv: Reveal): number {
+  return rv.radio ? rv.radio.rarity : (rv.item?.rarity ?? 1);
+}
+
+function isRareReveal(rv: Reveal): boolean {
+  return !!rv.radio || revealTier(rv) >= 4;
+}
+
 /** Removes an item uid from wherever it sits in a kit (a primary weapon is left alone). */
 function unequip(kit: Kit, itemUid: string): void {
   if (kit.secondary === itemUid) {
@@ -89,6 +103,11 @@ export class GameState {
   /** chest opening in progress: what comes out, one at a time */
   reveals: Reveal[] = $state([]);
   revealAt = $state(0);
+  /** the current box already opened (its item is showing) */
+  revealShown = $state(false);
+  /** the opening modal is on screen; closed with X, the opening goes on in the background */
+  revealOpen = $state(false);
+  private revealTimer: ReturnType<typeof setTimeout> | undefined;
   /** test speed (prototype only, not saved): see clock.ts */
   speed: Speed = $state(getSpeed());
   /** set when the squad switched on its own to the loadout linked to the map bonus */
@@ -390,17 +409,88 @@ export class GameState {
 
   // ------------------------------------------------------------- chests
 
-  /** Opens `count` chests of a kind; the UI shows them one by one. */
-  openChests(chest: Chest, count: number): void {
+  /**
+   * Opens `count` chests of a kind. Everything goes to the save right away;
+   * the reveal then plays by itself, one by one, at real-time pace (not the
+   * test speed). Opening more while a reveal plays queues them after it.
+   * `summary`: no animation, straight to the list of everything that came out
+   * ("Todos": test now, VIP at launch).
+   */
+  openChests(chest: Chest, count: number, summary = false): void {
     const got = openChests(this.data, chest, count, Math.random);
-    this.reveals = [...got.items.map((item) => ({ chest, item })), ...got.radios.map((radio) => ({ chest, radio }))];
-    this.revealAt = 0;
     this.save();
+    const next: Reveal[] = [...got.items.map((item) => ({ chest, item })), ...got.radios.map((radio) => ({ chest, radio }))];
+    if (!next.length) return;
+
+    if (summary) {
+      clearTimeout(this.revealTimer);
+      this.reveals = this.revealDone || !this.reveals.length ? next : [...this.reveals, ...next];
+      this.skipReveals();
+      this.revealOpen = true;
+      return;
+    }
+
+    const idle = this.reveals.length === 0 || this.revealDone;
+    if (idle) {
+      this.reveals = next;
+      this.revealAt = 0;
+    } else {
+      this.reveals = [...this.reveals, ...next];
+    }
+    this.revealOpen = true;
+    if (idle) this.playReveal();
+  }
+
+  /** The last reveal is on screen: nothing left to play. */
+  get revealDone(): boolean {
+    return this.reveals.length > 0 && this.revealShown && this.revealAt === this.reveals.length - 1;
+  }
+
+  /** X on the modal: hides it; the opening goes on in the background. */
+  hideReveals(): void {
+    if (this.revealDone) this.closeReveals();
+    else this.revealOpen = false;
+  }
+
+  showReveals(): void {
+    this.revealOpen = true;
+  }
+
+  /** Jumps to the end of the opening (everything was already received). */
+  skipReveals(): void {
+    clearTimeout(this.revealTimer);
+    this.revealAt = this.reveals.length - 1;
+    this.revealShown = true;
   }
 
   closeReveals(): void {
+    clearTimeout(this.revealTimer);
     this.reveals = [];
     this.revealAt = 0;
+    this.revealShown = false;
+    this.revealOpen = false;
+  }
+
+  /** Shakes the current box, shows what came out, holds it, then goes to the next one. */
+  private playReveal(): void {
+    clearTimeout(this.revealTimer);
+    this.revealShown = false;
+    this.revealTimer = setTimeout(() => {
+      this.revealShown = true;
+      const rv = this.reveals[this.revealAt];
+      if (this.revealAt < this.reveals.length - 1) {
+        this.revealTimer = setTimeout(
+          () => {
+            this.revealAt++;
+            this.playReveal();
+          },
+          rv && isRareReveal(rv) ? REVEAL_HOLD_RARE_MS : REVEAL_HOLD_MS,
+        );
+      } else if (!this.revealOpen) {
+        // played to the end in the background: nothing to show
+        this.closeReveals();
+      }
+    }, REVEAL_SHAKE_MS);
   }
 
   // ----------------------------------------------------------- loadouts

@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { game } from './game/state.svelte.ts';
+  import { game, revealTier } from './game/state.svelte.ts';
   import type { Tab } from './game/state.svelte.ts';
   import { stageLabel } from './game/progress.ts';
   import { CHEST_DEFS, potentialTier, rarityDef } from '@survidle/sim';
@@ -14,14 +14,14 @@
 
   onMount(() => game.start());
 
-  // chest opening: each one shakes ~1.2 s before showing what came out (doc 10)
-  let shown = $state(false);
-  $effect(() => {
-    void game.revealAt;
-    if (!game.reveals.length) return;
-    shown = false;
-    const t = setTimeout(() => (shown = true), 1200);
-    return () => clearTimeout(t);
+  // chest opening: plays by itself in game state (state.svelte.ts), also with the modal closed
+  const shown = $derived(game.revealShown);
+  /** end of an opening with more than one box: how many of each rarity */
+  const tally = $derived.by(() => {
+    if (!game.revealDone || game.reveals.length < 2) return [];
+    const n = new Map<number, number>();
+    for (const rv of game.reveals) if (!rv.radio) n.set(revealTier(rv), (n.get(revealTier(rv)) ?? 0) + 1);
+    return [...n].sort((a, b) => b[0] - a[0]);
   });
 
   const tabs: { id: Tab; label: string; icon: string }[] = [
@@ -102,12 +102,17 @@
     </div>
   {/if}
 
-  {#if game.reveals.length}
+  {#if game.reveals.length && !game.revealOpen}
+    <button class="opening mono" onclick={() => game.showReveals()}>🎁 Abrindo {game.revealAt + 1}/{game.reveals.length}</button>
+  {/if}
+
+  {#if game.reveals.length && game.revealOpen}
     {@const rv = game.reveals[game.revealAt]!}
-    {@const tier = rv.radio ? rv.radio.rarity : (rv.item?.rarity ?? 1)}
+    {@const tier = revealTier(rv)}
     <div class="modal-bg">
       <div class="modal card reveal" class:big={shown && (tier >= 4 || !!rv.radio)} style="border-color:{shown ? rarityColor(tier) : 'var(--line)'}">
-        <p class="muted small mono">{CHEST_DEFS[rv.chest].name} · {game.revealAt + 1}/{game.reveals.length}</p>
+        <button class="close" title="Fechar (a abertura continua)" aria-label="Fechar" onclick={() => game.hideReveals()}>✕</button>
+        <p class="muted small mono rhead">{CHEST_DEFS[rv.chest].name} · {game.revealAt + 1}/{game.reveals.length}</p>
         {#if !shown}
           <div class="box shake">🎁</div>
         {:else if rv.radio}
@@ -118,11 +123,23 @@
           <h2 style="color:{rarityColor(rv.item.rarity)}">{rv.item.name}</h2>
           <p class="mono">{rv.item.kind === 'ammo' ? 'Munição nova liberada' : `${rarityDef(rv.item.rarity).itemName} · nível ${rv.item.level}`}</p>
         {/if}
+        {#if tally.length}
+          <p class="mono small">
+            {#each tally as [r, k] (r)}<span class="tally" style="color:{rarityColor(r)}">{rarityDef(r).itemName} ×{k}</span>{/each}
+          </p>
+          <ul class="list small mono">
+            {#each game.reveals as x, i (i)}
+              <li style="color:{rarityColor(revealTier(x))}">
+                {x.radio ? `📻 ${x.radio.name} (${rarityDef(x.radio.rarity).name})` : x.item?.kind === 'ammo' ? `Munição: ${x.item.name}` : `${x.item?.name} · nv ${x.item?.level}`}
+              </li>
+            {/each}
+          </ul>
+        {/if}
         <div class="row">
-          {#if game.revealAt < game.reveals.length - 1}
-            <button class="primary" disabled={!shown} onclick={() => game.revealAt++}>Próximo</button>
+          {#if game.revealDone}
+            <button class="primary" onclick={() => game.closeReveals()}>Fechar</button>
           {:else}
-            <button class="primary" disabled={!shown} onclick={() => game.closeReveals()}>Fechar</button>
+            <button onclick={() => game.skipReveals()}>Pular</button>
           {/if}
         </div>
       </div>
@@ -206,6 +223,35 @@
   .reveal {
     text-align: center;
     transition: box-shadow 0.3s;
+  }
+  .reveal {
+    position: relative;
+  }
+  .close {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    padding: 2px 8px;
+  }
+  .rhead {
+    padding: 0 28px;
+  }
+  .tally + .tally {
+    margin-left: 8px;
+  }
+  .list {
+    max-height: 30vh;
+    overflow-y: auto;
+    text-align: left;
+    margin: 0 0 10px;
+    padding-left: 18px;
+  }
+  .opening {
+    position: fixed;
+    right: 12px;
+    bottom: calc(72px + env(safe-area-inset-bottom));
+    z-index: 15;
+    border-color: var(--accent);
   }
   .reveal.big {
     box-shadow: 0 0 24px currentColor;
